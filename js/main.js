@@ -1,0 +1,96 @@
+//GLOBALES
+let precio = 0;
+let totalCompra = 0;
+let productoElegido = 0;
+let cantidadElegida = 0;
+let subTotalActual = 0;
+const estacion = "Primavera"
+
+// FUNCIONES
+
+function verCatalogo(estacion) {
+    alert ("Catálogo de " + estacion+ ": \n1. Semillas de chirivía: 20 oro. \n2. Kit de judías: 60 oro. \n3. Semillas de coliflor: 80 oro. \n4. Brote de patata: 50 oro. \n5. Bulbo de tulipán: 20 oro. \n6. Semillas de col rizada: 70 oro. \n7. Semillas de ajo: 40 oro.");
+}
+
+function precioProducto (productoElegido) {
+    switch (productoElegido) {
+    case 1:
+        return 20;
+    case 2:
+        return 60;
+    case 3:
+        return 80;
+    case 4:
+        return 50;
+    case 5:
+        return 20;
+    case 6:
+        return 70;
+    case 7:
+        return 40;
+    default:
+        alert ("Ingresa un número de semilla disponible en el catálogo.");
+    }
+}
+
+const subtotal = (precio, cantidad) => precio * cantidad;
+const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
+
+function menu (nombre) {
+    let opcion = 0;
+    do {
+        opcion = Number (prompt (nombre + ", ¿qué deseas hacer? \nOpción 1: ver catálogo. \nOpción 2: seguir comprando. \nOpción 3: salir."));
+        if (opcion != 1 && opcion != 2 && opcion != 3) {
+            alert ("Ingrese una opción válida del menú.");
+        }
+    } while (opcion !== 1 && opcion !== 2 && opcion !== 3);
+    return opcion;       
+}
+
+// STORYTELING
+
+alert( "Hola, bienvenidx a Pueblo Pelícano. \nMi nombre es Pierre y esta es mi tienda.");
+const nombre = prompt("¿Cómo te llamas?");
+console.log(nombre);
+alert("Muy bien " + nombre + ", estas son las semillas de primavera disponibles actualmente.");
+verCatalogo(estacion);
+
+let comprar= confirm ("¿Deseas comprar algo?");
+
+while (comprar === true) {
+    do {
+    productoElegido = Number (prompt ("Indica el número de la semilla del catálogo a comprar."));
+    if (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido)) {
+            alert ("Ingresa un número de semilla válido (1 a 7).");
+        }
+    } while (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido));
+    
+    do {
+        cantidadElegida = Number (prompt ("Indica la cantidad de semillas que quieres comprar. \nTen en cuenta que mi stock para cada semilla es de 20 bolsas."));
+        if(cantidadElegida <= 0 || cantidadElegida > 20 || isNaN (cantidadElegida)) {
+            alert ("Ingresa una cantidad mayor a 0 y menor o igual a 20.");
+        } 
+    } while (cantidadElegida <= 0 || cantidadElegida > 20 || isNaN(cantidadElegida));    
+    
+    precio = precioProducto (productoElegido);
+    alert ("Has elegido la opción " + productoElegido + " por " + cantidadElegida + " paquetes de semillas.");
+    subTotalActual = subtotal (precio, cantidadElegida);
+    alert ("Tienes un subtotal de " + subTotalActual + " en oro.");
+    totalCompra = totalAPagar (totalCompra, subTotalActual);
+    let decision = menu (nombre);
+    while (decision === 1) {
+        verCatalogo(estacion);
+        decision = menu (nombre);
+    }
+    if (decision === 3) {
+        comprar = false;
+    }
+}
+
+if (totalCompra > 0) {
+    alert("¡Gracias por comprar en la tienda de Pierre, " + nombre + "! Total a pagar: " + totalCompra + " monedas de oro.");
+    console.log("Compra finalizada. Total abonado: " + totalCompra + " oro.");
+} else {
+    alert("¡Hasta luego, " + nombre + "! Vuelve cuando necesites semillas.");
+}
+
