@@ -1,11 +1,12 @@
 //GLOBALES
 let precio = 0;
 let totalCompra = 0;
-let productoElegido = 0;
+let semillaElegida = 0;
 let cantidadElegida = 0;
 let subTotalActual = 0;
 const estacion = "Primavera"
 const semillasPrimavera = ["\n1. Chirivía - 20 oro -", "2. Kit de judías - 60 oro -","3. Coliflor - 80 oro -","4. Brote de patata - 50 oro -","5. Bulbo de tulipán - 20 oro-","6. Col rizada - 70 oro -","7. Ajo - 40 oro -"];
+const inventario = [];
 
 // FUNCIONES
 
@@ -13,8 +14,8 @@ function verCatalogo(estacion) {
     alert ("Catálogo de " + estacion + ":" + semillasPrimavera.join("\n"));
 }
 
-function precioProducto (productoElegido) {
-    switch (productoElegido) {
+function precioProducto (semillaElegida) {
+    switch (semillaElegida) {
     case 1:
         return 20;
     case 2:
@@ -54,43 +55,72 @@ function menu (nombre) {
 
 
     
-    do {
+    // do {
         
-        if (opcion != 1 && opcion != 2 && opcion != 3) {
+    //     if (opcion != 1 && opcion != 2 && opcion != 3) {
             
-        }
-    } while (opcion !== 1 && opcion !== 2 && opcion !== 3);
-    return opcion;       
+    //     }
+    // } while (opcion !== 1 && opcion !== 2 && opcion !== 3);
+    // return opcion;       
 }
 
-function comprarSemillas () {
-    alert
+function comprarSemillas (semillaElegida) {
+    semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Elige un número según su posición en el catálogo."));
+    switch (semillaElegida) {
+        case 1:
+            alert ("Has elegido semillas de Chirivía por 20 de oro.");
+            inventario.unshift("Semillas de Chirivía");
+            return 20;
+        case 2:
+            alert ("Has elegido Kit de judías por 60 de oro.");
+            inventario.push("Kit de judías");
+            return 60;
+        case 3:
+            alert ("Has elegido semillas de Coliflor por 80 de oro.");
+            inventario.unshift("Semillas de coliflor");
+            return 80;
+        case 4:
+            alert ("Has elegido semillas de Brotes de patata por 50 de oro.");
+            inventario.unshift("Brotes de patata");
+            return 50;
+        case 5:
+            alert ("Has elegido semillas de Bulbos de tulipán por 20 de oro.");
+            inventario.unshift("Bulbos de tulipán");
+            return 20;
+        case 6:
+            alert ("Has elegido semillas de Col rizada por 70 de oro.");
+            inventario.unshift("Semillas de col rizada");
+            return 70;
+        case 7:
+            alert ("Has elegido semillas de Ajo por 40 de oro.");
+            inventario.unshift("Semillas de ajo");
+            return 40;
 }
 
-// STORYTELING
+// STORYTELING ------------------------------------
 
 alert( "Hola, bienvenidx a Pueblo Pelícano. \nMi nombre es Pierre y esta es mi tienda.");
 const nombre = prompt("¿Cómo te llamas?");
 console.log(nombre);
 alert("Muy bien " + nombre + ", estas son las semillas de primavera disponibles actualmente.");
 verCatalogo(estacion);
+menu (nombre);
 
-let comprar= confirm ("¿Deseas comprar algo?");
 
-while (comprar === true) {
-    do {
-    productoElegido = Number (prompt ("Indica el número de la semilla del catálogo a comprar."));
-    if (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido)) {
-            alert ("Ingresa un número de semilla válido (1 a 7).");
-        }
-    } while (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido));
+// while (comprar === true) {
+//     do {
+//     productoElegido = Number (prompt ("Indica el número de la semilla del catálogo a comprar."));
+//     if (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido)) {
+//             alert ("Ingresa un número de semilla válido (1 a 7).");
+//         }
+//     } while (productoElegido < 1 || productoElegido > 7 || productoElegido === 0 || isNaN (productoElegido));
     
-    do {
-        cantidadElegida = Number (prompt ("Indica la cantidad de semillas que quieres comprar. \nTen en cuenta que mi stock para cada semilla es de 20 bolsas."));
-        if(cantidadElegida <= 0 || cantidadElegida > 20 || isNaN (cantidadElegida)) {
-            alert ("Ingresa una cantidad mayor a 0 y menor o igual a 20.");
-        } 
-    } while (cantidadElegida <= 0 || cantidadElegida > 20 || isNaN(cantidadElegida));    
+//     do {
+//         cantidadElegida = Number (prompt ("Indica la cantidad de semillas que quieres comprar. \nTen en cuenta que mi stock para cada semilla es de 20 bolsas."));
+//         if(cantidadElegida <= 0 || cantidadElegida > 20 || isNaN (cantidadElegida)) {
+//             alert ("Ingresa una cantidad mayor a 0 y menor o igual a 20.");
+//         } 
+//     } while (cantidadElegida <= 0 || cantidadElegida > 20 || isNaN(cantidadElegida));    
     
     precio = precioProducto (productoElegido);
     alert ("Has elegido la opción " + productoElegido + " por " + cantidadElegida + " paquetes de semillas.");
