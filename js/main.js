@@ -5,11 +5,12 @@ let productoElegido = 0;
 let cantidadElegida = 0;
 let subTotalActual = 0;
 const estacion = "Primavera"
+const semillasPrimavera = ["\n1. Chirivía - 20 oro -", "2. Kit de judías - 60 oro -","3. Coliflor - 80 oro -","4. Brote de patata - 50 oro -","5. Bulbo de tulipán - 20 oro-","6. Col rizada - 70 oro -","7. Ajo - 40 oro -"];
 
 // FUNCIONES
 
 function verCatalogo(estacion) {
-    alert ("Catálogo de " + estacion+ ": \n1. Semillas de chirivía: 20 oro. \n2. Kit de judías: 60 oro. \n3. Semillas de coliflor: 80 oro. \n4. Brote de patata: 50 oro. \n5. Bulbo de tulipán: 20 oro. \n6. Semillas de col rizada: 70 oro. \n7. Semillas de ajo: 40 oro.");
+    alert ("Catálogo de " + estacion + ":" + semillasPrimavera.join("\n"));
 }
 
 function precioProducto (productoElegido) {
