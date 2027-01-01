@@ -99,6 +99,18 @@ const subtotal = (precio, cantidad) => precio * cantidad;
 const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
 
 function eliminarSemillas () {
+    if (inventario.length === 0) {
+        alert ("Tu inventario está vacío, no tienes nada para eliminar.")
+        return 0;
+    }
+    let semillaABorrar = prompt ("¿Qué semilla quieres eliminar del inventario?\n" + inventario.join("\n")).toLowerCase();
+    let indice = inventario.indexOf(semillaABorrar);
+    if (indice !== -1) {
+        let semillaEliminada = inventario.splice (indice, 1);
+        alert ("Has eliminado: " + semillaEliminada);
+    } else {
+        alert ("Esa semilla no está en tu inventario.")
+    }
 }
 
 function verInventario () {
