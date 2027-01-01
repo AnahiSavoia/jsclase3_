@@ -39,13 +39,32 @@ const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
 
 function menu (nombre) {
     let opcion = 0;
+    while (opcion != 5) {
+        opcion = Number (prompt (nombre + ", ¿qué deseas hacer? \nOpción 1: ver catálogo. \nOpción 2: comprar semillas. \nOpción 3: eliminar semillas. \nOpción 4: buscar en el inventario. \nOpción 5: salir."));
+        switch (opcion) {
+            case 1:
+                verCatalogo (estacion);
+                break;
+            case 2:
+                comprarSemillas (productoElegido);
+            default:
+                alert ("Ingrese una opción válida del menú.");
+        }
+    }
+
+
+    
     do {
-        opcion = Number (prompt (nombre + ", ¿qué deseas hacer? \nOpción 1: ver catálogo. \nOpción 2: seguir comprando. \nOpción 3: salir."));
+        
         if (opcion != 1 && opcion != 2 && opcion != 3) {
-            alert ("Ingrese una opción válida del menú.");
+            
         }
     } while (opcion !== 1 && opcion !== 2 && opcion !== 3);
     return opcion;       
+}
+
+function comprarSemillas () {
+    alert
 }
 
 // STORYTELING
