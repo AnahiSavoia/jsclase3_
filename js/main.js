@@ -32,8 +32,11 @@ function menu (nombre) {
                 }
                 break;
             case 3:
+
             case 4:
             case 5:
+                verInventario ();
+                break;
             case 6:
                 break;
             default:
@@ -94,6 +97,21 @@ function pedirCantidad () {
 
 const subtotal = (precio, cantidad) => precio * cantidad;
 const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
+
+function eliminarSemillas () {
+}
+
+function verInventario () {
+    if (inventario.length === 0) {
+        alert ("Tu inventario está vacío.")
+        return 0;
+    }
+    let lista = "Inventario: \n";
+    for (const elemento of inventario) {
+        lista += "-" + elemento + "\n";
+    }
+    alert (lista);
+}
 
 // STORYTELING ------------------------------------
 
