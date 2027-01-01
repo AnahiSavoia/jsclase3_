@@ -26,7 +26,7 @@ function menu (nombre) {
                 precio = comprarSemillas ();
                 if (precio > 0) {
                     cantidadElegida = pedirCantidad ();
-                    subtotalActual = subtotal (precio, cantidadElegida);
+                    subTotalActual = subtotal (precio, cantidadElegida);
                     alert ("Tienes un subtotal de " + subTotalActual + " en oro.");
                     totalCompra = totalAPagar (totalCompra, subTotalActual);
                 }
@@ -42,7 +42,7 @@ function menu (nombre) {
     }    
 }
 
-function comprarSemillas (semillaElegida) {
+function comprarSemillas () {
     let semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Elige un número según su posición en el catálogo.\nEscribe 99 para volver al menú."));
     switch (semillaElegida) {
         case 1:
@@ -74,9 +74,10 @@ function comprarSemillas (semillaElegida) {
             inventario.unshift("Ajo");
             return 40;
         case 99:
-            break;
+            return 0;
         default: 
             alert ("Ingresa un número de semilla válido (1 a 7).");
+            return 0;
     }
 }
 
