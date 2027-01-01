@@ -14,9 +14,6 @@ function verCatalogo(estacion) {
     alert ("Catálogo de " + estacion + ":" + semillasPrimavera.join("\n"));
 }
 
-const subtotal = (precio, cantidad) => precio * cantidad;
-const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
-
 function menu (nombre) {
     let opcion = 0;
     while (opcion != 6) {
@@ -26,7 +23,13 @@ function menu (nombre) {
                 verCatalogo (estacion);
                 break;
             case 2:
-                comprarSemillas ();
+                precio = comprarSemillas ();
+                if (precio > 0) {
+                    cantidadElegida = pedirCantidad ();
+                    subtotalActual = subtotal (precio, cantidadElegida);
+                    alert ("Tienes un subtotal de " + subTotalActual + " en oro.");
+                    totalCompra = totalAPagar (totalCompra, subTotalActual);
+                }
                 break;
             case 3:
             case 4:
@@ -40,7 +43,7 @@ function menu (nombre) {
 }
 
 function comprarSemillas (semillaElegida) {
-    semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Elige un número según su posición en el catálogo.\nEscribe 99 para volver al menú."));
+    let semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Elige un número según su posición en el catálogo.\nEscribe 99 para volver al menú."));
     switch (semillaElegida) {
         case 1:
             alert ("Has elegido semillas de Chirivía por 20 de oro.");
@@ -77,16 +80,19 @@ function comprarSemillas (semillaElegida) {
     }
 }
 
-function calcularCantidadYSubtotal (precio) {
+function pedirCantidad () {
     let cantidad = 0;
     do {
-        cantidad = Number (prompt ("Cuántas bolsas de semillas vas a comprar? (Máximo 20 bolsas."));
+        cantidad = Number(prompt("¿Cuántas semillas quieres comprar? (Máximo 20 bolsas)."));
         if (cantidad <= 0 || cantidad > 20 || isNaN(cantidad)) {
-            alert("Ingresa una cantidad válida (entre 1 y 20).");
+            alert("Ingresa una cantidad mayor a 0 y menor o igual a 20.");
         }
     } while (cantidad <= 0 || cantidad > 20 || isNaN(cantidad));
-    return subtotal (precio, cantidad);
+    return cantidad;
 }
+
+const subtotal = (precio, cantidad) => precio * cantidad;
+const totalAPagar = (totalCompra, subtotal) => totalCompra + subtotal;
 
 // STORYTELING ------------------------------------
 
@@ -96,25 +102,6 @@ console.log(nombre);
 alert("Muy bien " + nombre + ", estas son las semillas de primavera disponibles actualmente.");
 verCatalogo(estacion);
 menu (nombre);
-
-
-//Hacer un while que mientras la opcion de comprar sea verdadera se repitan las funciones de comprar smeillas y la cantidad
-
-    
-    precio = precioProducto (productoElegido);
-    alert ("Has elegido la opción " + productoElegido + " por " + cantidadElegida + " paquetes de semillas.");
-    subTotalActual = subtotal (precio, cantidadElegida);
-    alert ("Tienes un subtotal de " + subTotalActual + " en oro.");
-    totalCompra = totalAPagar (totalCompra, subTotalActual);
-    let decision = menu (nombre);
-    while (decision === 1) {
-        verCatalogo(estacion);
-        decision = menu (nombre);
-    }
-    if (decision === 3) {
-        comprar = false;
-    }
-
 
 if (totalCompra > 0) {
     alert("¡Gracias por comprar en la tienda de Pierre, " + nombre + "! Total a pagar: " + totalCompra + " monedas de oro.");
