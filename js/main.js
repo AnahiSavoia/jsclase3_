@@ -32,7 +32,8 @@ function menu (nombre) {
                 }
                 break;
             case 3:
-
+                eliminarSemillas();
+                break;
             case 4:
             case 5:
                 verInventario ();
@@ -46,35 +47,35 @@ function menu (nombre) {
 }
 
 function comprarSemillas () {
-    let semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Elige un número según su posición en el catálogo.\nEscribe 99 para volver al menú."));
+    let semillaElegida = Number (prompt ("¿Qué semilla quieres comprar? Eligela según su posición en el catálogo.\nEscribe 99 para volver al menú.\n" + semillasPrimavera.join("\n")));
     switch (semillaElegida) {
         case 1:
-            alert ("Has elegido semillas de Chirivía por 20 de oro.");
-            inventario.unshift("Chirivía");
+            alert ("Has elegido semillas de chirivía por 20 de oro.");
+            inventario.unshift("chirivia");
             return 20;
         case 2:
-            alert ("Has elegido Kit de judías por 60 de oro.");
-            inventario.push("Kit de judías");
+            alert ("Has elegido Kit de judias por 60 de oro.");
+            inventario.push("kit de judias");
             return 60;
         case 3:
-            alert ("Has elegido semillas de Coliflor por 80 de oro.");
-            inventario.push("Coliflor");
+            alert ("Has elegido semillas de coliflor por 80 de oro.");
+            inventario.push("coliflor");
             return 80;
         case 4:
             alert ("Has elegido semillas de Brotes de patata por 50 de oro.");
-            inventario.unshift("Brotes de patata");
+            inventario.unshift("brotes de patata");
             return 50;
         case 5:
-            alert ("Has elegido semillas de Bulbos de tulipán por 20 de oro.");
-            inventario.unshift("Bulbos de tulipán");
+            alert ("Has elegido semillas de Bulbos de tulipan por 20 de oro.");
+            inventario.unshift("bulbos de tulipan");
             return 20;
         case 6:
             alert ("Has elegido semillas de Col rizada por 70 de oro.");
-            inventario.unshift("Col rizada");
+            inventario.unshift("col rizada");
             return 70;
         case 7:
-            alert ("Has elegido semillas de Ajo por 40 de oro.");
-            inventario.unshift("Ajo");
+            alert ("Has elegido semillas de ajo por 40 de oro.");
+            inventario.unshift("ajo");
             return 40;
         case 99:
             return 0;
